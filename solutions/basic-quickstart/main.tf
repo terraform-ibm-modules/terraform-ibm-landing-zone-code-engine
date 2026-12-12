@@ -33,14 +33,14 @@ module "project" {
 
 module "cr_namespace" {
   source            = "terraform-ibm-modules/container-registry/ibm"
-  version           = "2.8.18"
+  version           = "3.0.2"
   namespace_name    = "${local.prefix}${var.container_registry_namespace}"
   resource_group_id = module.resource_group.resource_group_id
 }
 
 module "cr_endpoint" {
   source  = "terraform-ibm-modules/container-registry/ibm//modules/endpoint"
-  version = "2.8.18"
+  version = "3.0.2"
   region  = var.region
 }
 
@@ -124,7 +124,7 @@ locals {
 module "cos" {
   count               = var.enable_cloud_logs ? 1 : 0
   source              = "terraform-ibm-modules/cos/ibm"
-  version             = "11.2.9"
+  version             = "11.2.12"
   create_cos_instance = true
   resource_group_id   = module.resource_group.resource_group_id
   region              = var.region
@@ -136,7 +136,7 @@ module "cos" {
 module "cos_buckets" {
   count   = var.enable_cloud_logs ? 1 : 0
   source  = "terraform-ibm-modules/cos/ibm//modules/buckets"
-  version = "11.2.9"
+  version = "11.2.12"
 
   bucket_configs = [
     {
@@ -161,7 +161,7 @@ module "cos_buckets" {
 module "cloud_logs" {
   count             = var.enable_cloud_logs ? 1 : 0
   source            = "terraform-ibm-modules/cloud-logs/ibm"
-  version           = "2.1.16"
+  version           = "3.0.2"
   resource_group_id = module.resource_group.resource_group_id
   region            = var.region
   instance_name     = "${local.prefix}-cloud-logs"
